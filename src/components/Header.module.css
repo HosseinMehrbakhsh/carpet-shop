@@ -1,0 +1,114 @@
+nav {
+    overflow-y: visible;
+}
+
+svg{
+    color: var(--primary-text-color);
+}
+
+.side_btn {
+    cursor: pointer;
+    transition-duration: 0.3s;
+}
+
+.side_btn:hover {
+    color: var(--secondary-color);
+}
+
+.links{
+    color: var(--primary-text-color);
+}
+
+.links:hover{
+    color: var(--secondary-color);
+}
+
+.active{
+    color: var(--secondary-color);
+}
+
+.search_input {
+    border: 1px solid hsl(0, 0%, 80%);
+    height: 50px;
+    width: 300px;
+    border-radius: 20px;
+    padding: 10px;
+}
+
+.search_input:focus {
+    outline: 1px solid var(--secondary-color);
+}
+
+.search_btn {
+    background-color: white;
+    border-color: hsl(0, 0%, 80%);
+    border-right: transparent;
+    border-radius: 20px;
+    transition-duration: 0.3s;
+}
+
+.search_btn:focus {
+    background-color: var(--hover-background);
+    outline: 1px solid var(--secondary-color);
+    border: 1px solid hsl(0, 0%, 80%);
+    border-right: 0;
+}
+
+.search_btn:hover {
+    border-color: hsl(0, 0%, 80%);
+    background-color: var(--hover-background) !important;
+}
+
+.search_btn:hover svg{
+    color: var(--secondary-color);
+    transition-duration: 0.3s;
+}
+
+.extra_navlinks {
+    text-decoration: none;
+    transition-duration: 0.3s;
+}
+
+.extra_navlinks:hover svg{
+    color: var(--secondary-color);
+    transition-duration: 0.3s;
+}
+
+.search_drop {
+    z-index: 50;
+    position: absolute;
+    top: 150%;
+    left: 0;
+}
+
+.search_input_drop {
+    border: 1px solid hsl(0, 0%, 80%);
+    height: 30px;
+    width: 150px;
+    border-radius: 20px;
+    padding: 10px;
+}
+
+.search_input_drop:focus {
+    outline: 1px solid var(--secondary-color);
+}
+
+.search_btn_drop {
+    background-color: white;
+    border-color: hsl(0, 0%, 80%);
+    border-right: transparent;
+    border-radius: 20px;
+    transition-duration: 0.3s;
+}
+
+.search_btn_drop:focus {
+    background-color: var(--hover-background);
+    outline: 1px solid var(--secondary-color);
+    border: 1px solid hsl(0, 0%, 80%);
+    border-right: 0;
+}
+
+.search_btn_drop:hover {
+    border-color: hsl(0, 0%, 80%);
+    background-color: var(--hover-background) !important;
+}

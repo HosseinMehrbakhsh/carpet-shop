@@ -1,0 +1,27 @@
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./assets/fonts/Vazirmatn[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+    --primary-text-color: #523014;
+    --secondary-color: #B88A43;
+    --primary-background: #F7F3EB;
+    --secondary-background: #f2ebde;
+    --dark-background: #2F281E;
+    --hover-background: hsl(39, 42%, 97%);
+}
+
+body {
+    font-family: "Vazirmatn", sans-serif;
+    background-color: var(--primary-background);
+    color: var(--primary-text-color);
+}
+
+.ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
