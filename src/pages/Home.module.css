@@ -1,0 +1,159 @@
+/* hero */
+.hero {
+  text-align: center;
+  height: 88vh;
+  background-image: url(../assets/hero.webp);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.hero_title {
+  font-size: 50px;
+}
+
+
+/* about us  */
+.about_us_img {
+  border-radius: 5px;
+  border: 2px solid white;
+}
+
+
+/* select with size */
+.select_size_items {
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.select_size_item {
+  flex: 0 0 160px;
+  color: var(--primary-text-color);
+  text-decoration: none;
+  border: 2px solid rgba(187, 139, 68, 0.15);
+  border-radius: 8px;
+  transition-duration: 0.3s;
+}
+
+
+.select_size_item:hover {
+  border-color: var(--secondary-color);
+  color: var(--primary-text-color);
+}
+
+
+/* special carpets */
+.product_card {
+  height: 100%;
+  border-radius: 5px;
+  color: var(--primary-text-color);
+  text-decoration: none;
+  border: 1px solid rgba(187, 139, 68, 0.15);
+  transition-duration: 0.3s;
+}
+
+.product_card:hover {
+  border-color: var(--secondary-color);
+  color: var(--primary-text-color);
+  background-color: var(--hover-background);
+}
+
+.product_img_container {
+  background-color: rgba(187, 139, 68, 0.15);
+  border-radius: 8px;
+  height: 320px;
+  overflow: hidden;
+}
+
+.product_img {
+  height: 400px;
+  transition: transform 0.4s ease;
+}
+
+.product_img:hover {
+  transform: scale(1.15);
+}
+
+.wishlist_icon_container {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  padding: 8px;
+  border-radius: 40px;
+  background-color: rgb(247, 243, 235, 0.6);
+  backdrop-filter: blur(1px);
+  transition-duration: 0.3s;
+}
+
+
+.wishlist_icon_container:hover {
+  background-color: rgb(247, 243, 235, 0.9);
+}
+
+.icon_tooltip_products {
+  position: relative;
+}
+
+.icon_tooltip_products::after {
+  content: attr(data-tooltip);
+
+  position: absolute;
+  z-index: 2;
+  bottom: 50%;
+  left: calc(100% + 10px);
+  transform: translateY(50%);
+
+  background: var(--dark-background);
+  color: #fff;
+
+  padding: 5px 9px;
+  border-radius: 5px;
+
+  font-size: 12px;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: 0.2s;
+}
+
+.icon_tooltip_products:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.saling_features {
+  background-color: var(--secondary-background);
+  border-radius: 8px;
+  border: 2px solid hsl(40, 43%, 88%);
+}
+
+
+.saling_feature_col:not(:last-child) {
+  border-left: 2px solid hsl(40, 43%, 85%);
+}
+
+.carpet_cta {
+  width: 100%;
+  background-color: var(--secondary-background);
+  border-radius: 8px;
+  border: 2px solid hsl(40, 43%, 88%);
+  overflow: hidden;
+}
+
+.phone_icon svg{
+  color: var(--secondary-color);
+}
+
+.cta_background1 {
+  filter: opacity(0.15);
+}
+
+.cta_background2 {
+  transform: rotate(180deg);
+  filter: opacity(0.15);
+}

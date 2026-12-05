@@ -1,0 +1,18 @@
+/* contact us */
+.contact_us_phone {
+  border-radius: 40px;
+  border: 1px solid var(--secondary-color);
+}
+
+.contact_us_phone svg{
+  color: var(--secondary-color);
+}
+
+.map iframe {
+  border-radius: 8px;
+}
+
+.map {
+  border: 2px solid hsl(40, 43%, 88%);
+  border-radius: 8px;
+}

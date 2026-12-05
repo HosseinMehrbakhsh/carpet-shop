@@ -1,5 +1,6 @@
 nav {
     overflow-y: visible;
+
 }
 
 svg{
@@ -19,7 +20,7 @@ svg{
     color: var(--primary-text-color);
 }
 
-.links:hover{
+.links:hover,.links:focus, .links:active{
     color: var(--secondary-color);
 }
 
