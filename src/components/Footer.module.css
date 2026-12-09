@@ -23,12 +23,11 @@ footer {
     color: var(--secondary-color);
 }
 
-footer .footer_links_col {
+.footer_links_col {
     border-left: 1px solid rgb(184, 138, 67, 0.2);
 }
 
 .social_link_item {
-    font-size: 22px;
     text-decoration: none;
 }
 
@@ -54,4 +53,22 @@ footer .footer_links_col {
     filter: opacity(0.2);
     transform: rotate(180deg);
     z-index: -1;
+}
+
+@media (max-width: 767.98px) {
+    /* footer  */
+    .footer_background1 {
+        top: 20% !important;
+    }
+
+    .footer_background2 {
+        top: 20% !important;
+    }
+
+        /* footer  */
+
+    .footer_icon {
+        width: 22px;
+        height: 22px;
+    }
 }

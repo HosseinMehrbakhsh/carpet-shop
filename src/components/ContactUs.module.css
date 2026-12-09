@@ -1,0 +1,39 @@
+/* contact us */
+.contact_us_phone {
+  border-radius: 40px;
+  border: 1px solid var(--secondary-color);
+}
+
+.contact_us_phone svg {
+  color: var(--secondary-color);
+}
+
+.map iframe {
+  border-radius: 8px;
+}
+
+.map {
+  border: 2px solid hsl(40, 43%, 88%);
+  border-radius: 8px;
+}
+
+@media (max-width: 767.98px) {
+
+  /* contact us  */
+  .contact_us_title {
+    font-size: 20px !important;
+  }
+
+  .contact_us_detail {
+    font-size: 14px !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+    /* contact us  */
+
+  .map iframe {
+    height: 220px;
+    width: 100%;
+  }
+}
