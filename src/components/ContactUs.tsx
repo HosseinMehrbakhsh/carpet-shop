@@ -9,9 +9,9 @@ export default function ContactUs() {
           className="row align-items-center justify-content-center justify-content-lg-between justify-content-xl-around g-sm-5 g-lg-0">
           <div className="col-12 col-sm-11 col-md-8 col-lg-6 col-xl-5">
             <div className="d-flex flex-column align-items-center justify-content-center">
-              <span className="h4 contact_us_title">با ما در ارتباط باشید</span>
+              <span className={`h4 ${styles.contact_us_title}`}>با ما در ارتباط باشید</span>
               <div className="line my-2 w-50"></div>
-              <p className="contact_us_detail text-center lh-lg py-1 col-xl-10 col-xxl-9 mb-0 mb-lg-2"> برای
+              <p className={`${styles.contact_us_detail} text-center lh-lg py-1 col-xl-10 col-xxl-9 mb-0 mb-lg-2`}> برای
                 مشاوره، استعلام قیمت، اطلاعات بیشتر یا هماهنگی
                 بازدید می‌توانید از راه‌های ارتباطی زیر با ما در تماس باشید.</p>
             </div>
@@ -25,8 +25,8 @@ export default function ContactUs() {
                     </svg>
                   </div>
                   <div className="d-flex flex-column">
-                    <span className="h6 contact_us_item_title">واتساپ / ایتا</span>
-                    <span className="bold ltr contact_us_item_number">0912 153 5516</span>
+                    <span className={`h6 ${styles.contact_us_item_title}`}>واتساپ / ایتا</span>
+                    <span className={`bold ltr ${styles.contact_us_item_number}`}>0912 153 5516</span>
                   </div>
                 </div>
               </div>
@@ -37,8 +37,8 @@ export default function ContactUs() {
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-phone preview-icon"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
                   </div>
                   <div className="d-flex flex-column">
-                    <span className="h6 contact_us_item_title">تلفن ثابت</span>
-                    <span className="bold ltr contact_us_item_number">025 3775 7484</span>
+                    <span className={`h6 ${styles.contact_us_item_title}`}>تلفن ثابت</span>
+                    <span className={`bold ltr ${styles.contact_us_item_number}`}>025 3775 7484</span>
                   </div>
                 </div>
               </div>
@@ -49,8 +49,8 @@ export default function ContactUs() {
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-map-pin preview-icon"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
                   </div>
                   <div className="d-flex flex-column">
-                    <span className="h6 contact_us_item_title">آدرس</span>
-                    <span className="small lh-lg contact_us_item_detail">قم، خیابان 19 دی، پاساژ مهدیه،
+                    <span className={`h6 ${styles.contact_us_item_title}`}>آدرس</span>
+                    <span className={`small lh-lg ${styles.contact_us_item_detail}`}>قم، خیابان 19 دی، پاساژ مهدیه،
                       طبقه فوقانی، پلاک 19،
                       تولیدی فرش
                       مهربخش</span>
@@ -64,9 +64,9 @@ export default function ContactUs() {
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-clock preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
                   </div>
                   <div className="d-flex flex-column">
-                    <span className="h6 contact_us_detail_item">ساعات کاری</span>
-                    <span className="small bold mb-1 contact_us_item_title">شنبه تا پنجشنبه</span>
-                    <span className="small bold contact_us_item_detail">10:00 صبح تا 13:30 ظهر</span>
+                    <span className={`h6 ${styles.contact_us_detail_item}`}>ساعات کاری</span>
+                    <span className={`small bold mb-1 ${styles.contact_us_item_title}`}>شنبه تا پنجشنبه</span>
+                    <span className={`small bold ${styles.contact_us_item_detail}`}>10:00 صبح تا 13:30 ظهر</span>
                   </div>
                 </div>
               </div>

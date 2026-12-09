@@ -3,7 +3,7 @@ nav {
 
 }
 
-svg{
+svg {
     color: var(--primary-text-color);
 }
 
@@ -16,15 +16,17 @@ svg{
     color: var(--secondary-color);
 }
 
-.links{
+.links {
     color: var(--primary-text-color);
 }
 
-.links:hover,.links:focus, .links:active{
+.links:hover,
+.links:focus,
+.links:active {
     color: var(--secondary-color);
 }
 
-.active{
+.active {
     color: var(--secondary-color);
 }
 
@@ -60,7 +62,7 @@ svg{
     background-color: var(--hover-background) !important;
 }
 
-.search_btn:hover svg{
+.search_btn:hover svg {
     color: var(--secondary-color);
     transition-duration: 0.3s;
 }
@@ -70,7 +72,7 @@ svg{
     transition-duration: 0.3s;
 }
 
-.extra_navlinks:hover svg{
+.extra_navlinks:hover svg {
     color: var(--secondary-color);
     transition-duration: 0.3s;
 }
@@ -112,4 +114,63 @@ svg{
 .search_btn_drop:hover {
     border-color: hsl(0, 0%, 80%);
     background-color: var(--hover-background) !important;
+}
+
+
+@media (max-width: 991.98px) {
+
+    /* main nav  */
+    .brand_name_title {
+        font-size: 32px;
+    }
+
+    .brand_name_desc {
+        font-size: 13px;
+    }
+
+    .logo img {
+        width: 50px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .brand_name_title {
+        font-size: 28px;
+    }
+
+    .brand_name_desc {
+        font-size: 12px;
+    }
+
+    .logo img {
+        width: 47px;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    /* main nav  */
+    .brand_name_title {
+        font-size: 24px;
+        margin-bottom: 3px;
+    }
+
+    .brand_name_desc {
+        font-size: 12px;
+    }
+
+    .logo img {
+        width: 45px;
+    }
+
+    .extra_navlinks svg{
+        width: 18px;
+        height: 18px;
+    }
+
+    .side_btn svg{
+        width: 20px;
+        height: 20px;
+    }
+
 }
