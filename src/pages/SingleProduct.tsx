@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom"
 import styles from "./SingleProduct.module.css"
 import productsData from "../data/products_data"
-import Products from "./Products";
 
 export default function SingleProduct() {
 
