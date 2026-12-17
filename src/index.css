@@ -13,6 +13,7 @@
     --secondary-background: #f2ebde;
     --dark-background: #2F281E;
     --hover-background: hsl(39, 42%, 97%);
+    --border-color:rgba(187, 139, 68, 0.15);
 }
 
 body {

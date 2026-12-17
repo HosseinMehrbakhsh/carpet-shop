@@ -21,8 +21,7 @@ svg {
 }
 
 .links:hover,
-.links:focus,
-.links:active {
+.links:focus {
     color: var(--secondary-color);
 }
 
@@ -163,12 +162,12 @@ svg {
         width: 45px;
     }
 
-    .extra_navlinks svg{
+    .extra_navlinks svg {
         width: 18px;
         height: 18px;
     }
 
-    .side_btn svg{
+    .side_btn svg {
         width: 20px;
         height: 20px;
     }

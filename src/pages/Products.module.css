@@ -14,6 +14,7 @@
     border: 0;
     border-radius: 5px;
     padding: 10px;
+    transition-duration: 0.3s;
 }
 
 .filterByPriceBtn:hover {
@@ -21,7 +22,7 @@
 }
 
 .product_filter_title {
-    border: 2px solid rgb(184, 138, 67, 0.1);
+    border: 2px solid var(--border-color);
     border-radius: 5px;
 }
 
@@ -32,6 +33,15 @@
     align-items: baseline;
 }
 
+.filter_size_link label,input{
+    cursor: pointer;
+}
+
+.filter_size_link label:hover{
+    filter: opacity(0.7);
+    transition-duration: 0.3s;
+}
+
 .filter_color_link {
     font-size: 14px;
     color: var(--primary-text-color);
@@ -40,13 +50,22 @@
     align-items: baseline;
 }
 
+.filter_color_link label,input{
+    cursor: pointer;
+}
+
+.filter_color_link label:hover{
+    filter: opacity(0.7);
+    transition-duration: 0.3s;
+}
+
 .price_label {
     color: var(--primary-text-color);
 }
 
 .accordion-item {
     background-color: transparent;
-    border: 2px solid rgb(184, 138, 67, 0.1)
+    border: 2px solid var(--border-color);
 }
 
 .accordion-button {
@@ -76,7 +95,7 @@
 }
 
 .products_box_header_item {
-    border: 2px solid rgb(184, 138, 67, 0.1);
+    border: 2px solid var(--border-color);
     border-radius: 5px;
     padding: 8px;
     background-color: transparent;
@@ -87,7 +106,7 @@
     border-radius: 5px;
     color: var(--primary-text-color);
     text-decoration: none;
-    border: 1px solid rgba(187, 139, 68, 0.15);
+    border: 1px solid var(--border-color);
     transition-duration: 0.3s;
 }
 
@@ -116,7 +135,7 @@
 .not_found {
     background-color: var(--secondary-background);
     border-radius: 5px;
-    border: 1px solid rgba(187, 139, 68, 0.15);
+    border: 1px solid var(--border-color);
     height: 400px;
     text-align: center;
     font-size: 24px;
