@@ -34,7 +34,7 @@ export default function Header() {
                     <div className="col-lg-6 col-xl-5 d-none d-lg-block">
                         <ul className="list-unstyled nav justify-content-center justify-content-xl-end">
                             <li className="nav-item">
-                                <Link to="/" className={`${styles.links} nav-link fs-5 ${styles.active}`}>صفحه‌اصلی</Link>
+                                <Link to="/" className={`${styles.links} nav-link fs-5`}>صفحه‌اصلی</Link>
                             </li>
 
                             <li className="nav-item">
@@ -61,7 +61,7 @@ export default function Header() {
                         </form>
                     </div>
 
-                    {/* wishlist and profile */}
+                    {/*shoping cart and profile */}
                     <div className="col-4 col-md-2 col-lg-2 col-xl-1 position-relative">
                         <ul className="list-unstyled d-flex align-items-center m-0 gap-1 gap-sm-2 justify-content-end ">
                             <li>
@@ -70,12 +70,12 @@ export default function Header() {
                                 </Link>
                             </li>
                             <li>
-                                <Link to="" className={`${styles.extra_navlinks} d-block p-1 p-sm-2`}>
+                                <Link to="/" className={`${styles.extra_navlinks} d-block p-1 p-sm-2`}>
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-user preview-icon"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                                 </Link>
                             </li>
                             <li>
-                                <Link to="/wishlist" className={`${styles.extra_navlinks} d-block p-1 p-sm-2`}>
+                                <Link to="/cart" className={`${styles.extra_navlinks} d-block p-1 p-sm-2`}>
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-shopping-cart preview-icon"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg>
                                 </Link>
                             </li>

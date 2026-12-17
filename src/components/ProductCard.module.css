@@ -3,7 +3,7 @@
   border-radius: 5px;
   color: var(--primary-text-color);
   text-decoration: none;
-  border: 1px solid rgba(187, 139, 68, 0.15);
+  border: 1px solid var(--border-color);
   transition-duration: 0.3s;
 }
 
@@ -15,7 +15,7 @@
 
 .product_img_container {
   background-color: rgba(187, 139, 68, 0.15);
-  border-radius: 8px;
+  border-radius: 5px;
   height: 320px;
   overflow: hidden;
 }

@@ -1,10 +1,11 @@
 import styles from "./ProductCard.module.css"
+import { Link } from "react-router-dom"
 
 export default function productCard(props) {
 
   return (
     <div className="col-6 col-xl-3 position-relative">
-      <a href="product_detail.html?id=${carpet.id}&color=${carpet.colors[0].colorId}"
+      <Link to={`/singleProduct?id=${props.id}&color=${props.color.colorId}`}
         className={`${styles.product_card} shadow-sm d-flex flex-column align-items-center justify-content-between`}>
         <div className={`${styles.product_head} w-100`}>
           <div
@@ -32,7 +33,7 @@ export default function productCard(props) {
             <span>تومان</span>
           </span>
         </div>
-      </a>
+      </Link>
     </div>
   )
 }
