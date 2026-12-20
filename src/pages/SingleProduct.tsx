@@ -1,6 +1,7 @@
-import { Link } from "react-router-dom"
-import styles from "./SingleProduct.module.css"
-import productsData from "../data/products_data"
+import { Link } from "react-router-dom";
+import styles from "./SingleProduct.module.css";
+import productsData from "../data/products_data";
+import { useCart } from "../contexts/CartContext";
 
 export default function SingleProduct() {
 
@@ -9,7 +10,47 @@ export default function SingleProduct() {
   const colorId = Number(param.get("color"));
 
   const product = productsData.find(product => (id === product.id));
-  const color = product?.colors.find(color => colorId === color.colorId)
+  const color = product?.colors.find(color => colorId === color.colorId);
+
+  if (!product || !color) {
+    return (
+      <div className={`${styles.not_found} container`}>
+        <div className={styles.not_found_icon}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-search-exclamation-point preview-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 7v4"/><path d="M11 15h.01"/></svg>
+        </div>
+
+        <h4>محصول موردنظر پیدا نشد!</h4>
+        <p>ممکن است محصول حذف شده باشد یا آدرس آن اشتباه باشد.</p>
+
+        <Link to="/products" className={styles.back_to_products}>
+          مشاهده فرش‌ها
+        </Link>
+      </div>
+    );
+  }
+
+
+  const { cart, addToCart, removeFromCart } = useCart();
+
+  function handleAddToCart() {
+
+    addToCart(id, colorId)
+
+  }
+
+  function handleRemoveFromCart() {
+    removeFromCart(id, colorId)
+  }
+
+
+  const productQuantity = cart.find(item => item.productId === id && item.colorId === colorId)?.quantity;
+
+
+
+  console.log(cart);
+
+
+
 
   return (
     <main>
@@ -18,10 +59,10 @@ export default function SingleProduct() {
           <nav aria-label="breadcrumb" className="pt-3">
             <ol className={`breadcrumb m-0 ${styles.breadcrumb}`}>
               <li className="breadcrumb-item">
-                <Link to="/" className="text-decoration-none">صفحه اصلی</Link>
+                <Link to="/" className="text-decoration-none">صفحه‌اصلی</Link>
               </li>
               <li className="breadcrumb-item" aria-current="page">
-                <Link to="/products" className="text-decoration-none">فرش ها</Link>
+                <Link to="/products" className="text-decoration-none">فرش‌ها</Link>
               </li>
               <li className={`breadcrumb-item active ${styles.breadcrumb_title}`} aria-current="page">قالیچه هزارگل</li>
             </ol>
@@ -65,13 +106,23 @@ export default function SingleProduct() {
                   تومان
                 </div>
 
-                <a href="#" id="addOrRemoveWishlist" className={`${styles.add_cart_btn} col-9 col-xl-8 col-xxl-7 my-3 d-flex align-items-center justify-content-start mx-auto mx-md-0`} >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="col-2 col-sm-4 col-md-3 col-lg-4 lucide lucide-shopping-cart preview-icon"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg>
-                  <span>افزودن به سبد خرید</span>
+                {productQuantity > 0 ?
+                  // className={`${styles.remove_cart_btn} col-9 col-xl-8 col-xxl-7 my-3 d-flex align-items-center justify-content-start mx-auto mx-md-0`}
+                  <div className={`${styles.counting_container} my-3`}>
+                    <button onClick={handleAddToCart}>+</button>
+                    <span>{productQuantity}</span>
+                    <button onClick={handleRemoveFromCart}>-</button>
+                  </div>
+                  :
+                  <button id="addOrRemoveWishlist" onClick={handleAddToCart} className={`${styles.add_cart_btn} col-9 col-xl-8 col-xxl-7 my-3 d-flex align-items-center justify-content-start mx-auto mx-md-0`} >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="col-2 col-sm-4 col-md-3 col-lg-4 lucide lucide-shopping-cart preview-icon"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg>
+                    <span>افزودن به سبد خرید</span>
+                  </button>
 
-                </a>
+                }
+
                 <a href="#" className={`${styles.add_wishlist_btn} col-9 col-xl-8 col-xxl-7 d-flex align-items-center justify-content-start mx-auto mx-md-0`} >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="col-2 col-sm-4 col-md-3 col-lg-4 lucide lucide-heart preview-icon"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="col-2 col-sm-4 col-md-3 col-lg-4 lucide lucide-heart preview-icon"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg>
                   <span>افزودن به علاقه مندی ها</span>
                 </a>
 
@@ -95,12 +146,12 @@ export default function SingleProduct() {
             </ul>
             <div className="tab-content" id="myTabContent">
               <div className={`tab-pane fade show active p-4 lh-lg ${styles.tab_detail}`} id="profile-tab-pane"
-                role="tabpanel" aria-labelledby="profile-tab" tabindex="0">Lorem ipsum dolor, sit amet
+                role="tabpanel" aria-labelledby="profile-tab" tabIndex={0}>Lorem ipsum dolor, sit amet
                 consectetur adipisicing elit. Voluptatibus sint reiciendis sapiente, accusamus facilis
                 rerum, blanditiis voluptatem est nulla dignissimos obcaecati vel? Dolores animi, dolorum
                 eaque tempora esse unde hic.</div>
               <div className={`tab-pane fade p-4 lh-lg ${styles.tab_detail}`} id="contact-tab-pane" role="tabpanel"
-                aria-labelledby="contact-tab" tabindex="0">Lorem ipsum dolor sit amet consectetur
+                aria-labelledby="contact-tab" tabIndex={0}>Lorem ipsum dolor sit amet consectetur
                 adipisicing elit. Est sit eos voluptatibus soluta quae iusto non ea impedit facilis dicta
                 ducimus at, deleniti aliquid quam. Nemo atque possimus rerum odio.</div>
             </div>
