@@ -1,13 +1,12 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import styles from "./SingleProduct.module.css";
 import productsData from "../data/products_data";
 import { useCart } from "../contexts/CartContext";
 
 export default function SingleProduct() {
-
-  const param = new URLSearchParams(window.location.search);
-  const id = Number(param.get("id"));
-  const colorId = Number(param.get("color"));
+  const [searchParams] = useSearchParams();
+  const id=Number(searchParams.get("id"))
+  const colorId=Number(searchParams.get("color"))
 
   const product = productsData.find(product => (id === product.id));
   const color = product?.colors.find(color => colorId === color.colorId);
@@ -16,7 +15,7 @@ export default function SingleProduct() {
     return (
       <div className={`${styles.not_found} container`}>
         <div className={styles.not_found_icon}>
-          <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-search-exclamation-point preview-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 7v4"/><path d="M11 15h.01"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-search-exclamation-point preview-icon"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /><path d="M11 7v4" /><path d="M11 15h.01" /></svg>
         </div>
 
         <h4>محصول موردنظر پیدا نشد!</h4>
@@ -28,6 +27,8 @@ export default function SingleProduct() {
       </div>
     );
   }
+
+  const colorsOptionsArr = product.colors.map(colorItem => <Link to={`/singleProduct?id=${id}&color=${colorItem.colorId}`} className={`${styles.color_option} ${colorItem.colorId === colorId ? styles.color_option_active : ""}`} style={{ backgroundColor: colorItem.colorEn }}></Link>)
 
 
   const { cart, addToCart, removeFromCart } = useCart();
@@ -42,18 +43,10 @@ export default function SingleProduct() {
     removeFromCart(id, colorId)
   }
 
-
-  const productQuantity = cart.find(item => item.productId === id && item.colorId === colorId)?.quantity;
-
-
-
-  console.log(cart);
-
-
-
+  const productQuantity = cart.find(item => item.productId === id && item.colorId === colorId)?.quantity ?? 0;
 
   return (
-    <main>
+    <main className="position-relative">
       <section>
         <div className="container">
           <nav aria-label="breadcrumb" className="pt-3">
@@ -87,7 +80,9 @@ export default function SingleProduct() {
 
                 <div className={`${styles.color}`} >
                   <span>رنگ:</span>
-                  <div className={`${styles.colors_container} pt-2 d-flex flex-nowrap flex-lg-wrap gap-2`} ></div>
+                  <div className={`${styles.colors_container} pt-2 d-flex flex-nowrap flex-lg-wrap gap-2`} >
+                    {colorsOptionsArr}
+                  </div>
                 </div>
 
                 <div className="pt-4 pb-1">
@@ -107,18 +102,16 @@ export default function SingleProduct() {
                 </div>
 
                 {productQuantity > 0 ?
-                  // className={`${styles.remove_cart_btn} col-9 col-xl-8 col-xxl-7 my-3 d-flex align-items-center justify-content-start mx-auto mx-md-0`}
                   <div className={`${styles.counting_container} my-3`}>
                     <button onClick={handleAddToCart}>+</button>
                     <span>{productQuantity}</span>
                     <button onClick={handleRemoveFromCart}>-</button>
                   </div>
                   :
-                  <button id="addOrRemoveWishlist" onClick={handleAddToCart} className={`${styles.add_cart_btn} col-9 col-xl-8 col-xxl-7 my-3 d-flex align-items-center justify-content-start mx-auto mx-md-0`} >
+                  <button onClick={handleAddToCart} className={`${styles.add_cart_btn} col-9 col-xl-8 col-xxl-7 my-3 d-flex align-items-center justify-content-start mx-auto mx-md-0`} >
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="col-2 col-sm-4 col-md-3 col-lg-4 lucide lucide-shopping-cart preview-icon"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg>
                     <span>افزودن به سبد خرید</span>
                   </button>
-
                 }
 
                 <a href="#" className={`${styles.add_wishlist_btn} col-9 col-xl-8 col-xxl-7 d-flex align-items-center justify-content-start mx-auto mx-md-0`} >

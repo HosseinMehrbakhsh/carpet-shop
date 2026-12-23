@@ -41,19 +41,20 @@
 
 .color_option {
   border: 2px solid var(--border-color);
-  border-radius: 5px;
+  border-radius: 40px;
+  padding: 10px;
   transition-duration: 0.3s;
   text-decoration: none;
   color: var(--primary-text-color);
 }
 
 .color_option:hover {
-  border-color: rgb(184, 138, 67, 0.4);
+  border-color: var(--secondary-color);
   color: var(--secondary-color);
 }
 
 .color_option_active {
-  border-color: rgb(184, 138, 67, 0.7);
+  border-color: var(--secondary-color);
   background-color: var(--secondary-background);
 }
 
@@ -100,17 +101,19 @@
   border: 2px solid var(--border-color);
   background-color: var(--primary-background);
   border-radius: 40px;
+  /* padding: 8px 0; */
+  font-size: 18px;
 }
 
 .counting_container button {
-  min-width: 30px;
-  min-height: 30px;
+  min-width: 49px;
+  min-height: 49px;
   border: 0;
   background-color: var(--secondary-background);
   border-radius: 40px;
-  font-size: 20px;
+  font-size: 24px;
   color: var(--secondary-color);
-  font-weight: 600;
+  font-weight: 500;
   transition-duration: 0.3s;
 }
 
