@@ -7,17 +7,23 @@ import specialCarpetFeature2 from "../assets/special-carpet-feature2.webp"
 import specialCarpetFeature3 from "../assets/special-carpet-feature3.webp"
 import specialCarpetFeature4 from "../assets/special-carpet-feature4.webp"
 import bgTexture from "../assets/footer_background.webp"
-import productsData from "../data/products_data"
 import ProductCard from "../components/ProductCard"
+import type { Product } from "../types/product"
 
+type propsType = {
+    products: Product[];
+    isLoading: boolean;
+}
 
-
-export default function Home() {
-    const specialProducts = productsData.filter(product => product.special);
+export default function Home({ products, isLoading }: propsType) {
+    const specialProducts = products.filter(product =>product.product_colors.some(color=>color.special));
+    
     const specialProductsList = specialProducts.map(product => {
+        const specialColor=product.product_colors.find(color=>color.special)!;
+        
         return (
             <ProductCard
-                key={product.id} id={product.id} title={product.title} size={product.size} color={product.colors[0]} price={product.price}
+                key={product.id} id={product.id} title={product.title} size={product.size} product_color={specialColor} price={product.price}
             />
         );
     })
@@ -172,7 +178,12 @@ export default function Home() {
                         <div className="products_container w-100 mt-2">
                             <div className={`row ${styles.special_products_row} d-flex flex-nowrap overflow-x-auto pb-2 g-4`}>
                                 { /* special products load here   */}
-                                {specialProductsList}
+                                {
+                                    isLoading ?
+                                        <p className={`${styles.loading} pt-5 mt-5 text-center`}>درحال دریافت محصولات...</p>
+                                        :
+                                        specialProductsList
+                                }
 
                             </div>
                         </div>

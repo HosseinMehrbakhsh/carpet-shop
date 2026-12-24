@@ -1,52 +1,47 @@
 import styles from "./CartItem.module.css"
 import { Link } from "react-router-dom"
 import { useCart } from "../contexts/CartContext"
+import type { Product, ProductColor } from "../types/product";
 
-
-type CartItemProps = {
-  id: number;
-  colorId: number;
-  title: string;
-  price: number;
-  color: {
-    colorId: number,
-    color: string,
-    colorEn: string,
-    images: string[]
-  };
+type CartItemPropsType = {
+  id: Product["id"];
+  title: Product["title"];
+  price: Product["price"];
+  product_color: ProductColor;
   quantity: number;
   addToCart: (productId: number, colorId: number) => void;
   removeFromCart: (productId: number, colorId: number) => void;
 };
 
-export default function CartItem(props: CartItemProps) {
+
+export default function CartItem(props: CartItemPropsType) {
   const { addToCart, removeFromCart } = useCart();
 
   function handleAddToCart() {
-    addToCart(props.id, props.colorId)
+    addToCart(props.id, props.product_color.id)
   }
 
   function handleRemoveFromCart() {
-    removeFromCart(props.id, props.colorId)
+    removeFromCart(props.id, props.product_color.id)
   }
 
   return (
     <div className={`row ${styles.cart_item} py-2 mx-0 mx-md-4 mx-lg-1 mx-xl-4`}>
       <div className="col-3 col-sm-2 ps-0">
-        <Link to={`/singleProduct?id=${props.id}&color=${props.colorId}`} className={styles.img_container}>
-          <img src={props.color.images[0]} width="100%" alt={props.title} />
+        <Link to={`/singleProduct?id=${props.id}&color=${props.product_color.id}`} className={styles.img_container}>
+          <img src={props.product_color.images[0]} width="100%" alt={props.title} />
         </Link>
       </div>
 
       <div className="col-9 col-sm-10 ps-0 ps-sm-2">
         <div className="d-flex justify-content-between px-0 px-sm-3">
           <div className="d-flex flex-column gap-3">
-            <Link to={`/singleProduct?id=${props.id}&color=${props.colorId}`} className={`${styles.title} fw-semibold`}>
+            <Link to={`/singleProduct?id=${props.id}&color=${props.product_color.id}`} className={`${styles.title} fw-semibold`}>
               <span>{props.title}</span>
             </Link>
             <div className={`${styles.color} d-flex align-items-center gap-1`}>
-              <div className={styles.color_preview} style={{ backgroundColor: props.color.colorEn }}></div>
-              <span className="small">{props.color.color}</span>
+              <div className={styles.color_preview} style={{ backgroundColor: props.product_color.color_en }}></div>
+              <span className="small">{props.product_color.color}</span>
             </div>
           </div>
 

@@ -2,17 +2,22 @@ import styles from "./Cart.module.css"
 import CartItem from "../components/CartItem"
 import { Link } from "react-router-dom"
 import { useCart } from "../contexts/CartContext"
-import productsData from "../data/products_data"
 import SelectSizeImg from "../assets/select-size.webp"
+import type { Product } from "../types/product"
 
-export default function Cart() {
+type propsType = {
+  products: Product[];
+  isLoading: boolean;
+}
+
+export default function Cart({ products, isLoading }: propsType) {
 
   const { cart, addToCart, removeFromCart } = useCart();
 
   const shippingPrice: number = 1000000;
 
   const totalPrice = cart.reduce((total, item) => {
-    const productPrice = productsData.find(product => product.id === item.productId)?.price ?? 0;
+    const productPrice = products.find(product => product.id === item.productId)?.price ?? 0;
     return total + productPrice * item.quantity;
   }, 0)
 
@@ -24,13 +29,13 @@ export default function Cart() {
 
 
   const cartItemsArr = cart.map(item => {
-    const cartProduct = productsData.find(product => product.id === item.productId);
+    const cartProduct = products.find(product => product.id === item.productId);
     if (!cartProduct) return [];
 
-    const color = cartProduct.colors.find(color => color.colorId === item.colorId);
+    const color = cartProduct.product_colors.find(color => color.id === item.colorId);
     if (!color) return [];
 
-    return <CartItem key={`${cartProduct.id},${color.colorId}`} id={cartProduct.id} colorId={color.colorId} title={cartProduct.title} price={cartProduct.price} color={color} quantity={item.quantity} addToCart={addToCart} removeFromCart={removeFromCart} />
+    return <CartItem key={`${cartProduct.id},${color.id}`} id={cartProduct.id} title={cartProduct.title} price={cartProduct.price} product_color={color} quantity={item.quantity} addToCart={addToCart} removeFromCart={removeFromCart} />
   });
 
 
@@ -52,28 +57,33 @@ export default function Cart() {
 
           <div className={`${styles.cart_items_body} h-100`}>
             {/* cart items loaded here */}
-            {cartItemsArr.length > 0 ?
-              cartItemsArr
-              :
-              <div className={`${styles.not_found} container`}>
-                <div className={styles.not_found_icon}>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-search-exclamation-point preview-icon"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /><path d="M11 7v4" /><path d="M11 15h.01" /></svg>
-                </div>
+            {
+              isLoading ?
+                <p className={`${styles.loading} pt-5 mt-5 text-center`}>درحال دریافت محصولات سبدخرید...</p>
+                :
+                cartItemsArr.length > 0 ?
+                  cartItemsArr
+                  :
+                  <div className={`${styles.not_found} container`}>
+                    <div className={styles.not_found_icon}>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-search-exclamation-point preview-icon"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /><path d="M11 7v4" /><path d="M11 15h.01" /></svg>
+                    </div>
 
-                <h4>محصولی در سبدخرید پیدا نشد!</h4>
+                    <h4>محصولی در سبدخرید پیدا نشد!</h4>
 
-                <Link to="/products" className={`${styles.wishlist_btn} col-9 col-xl-8 col-xxl-7 d-flex align-items-center justify-content-start mx-auto mx-md-0 mb-2`}>
-                  <div className="col-2 col-sm-4 col-md-3 col-lg-4">
-                    <img src={SelectSizeImg} width="40px" alt="فرش" />
+                    <Link to="/products" className={`${styles.wishlist_btn} col-9 col-xl-8 col-xxl-7 d-flex align-items-center justify-content-start mx-auto mx-md-0 mb-2`}>
+                      <div className="col-2 col-sm-4 col-md-3 col-lg-4">
+                        <img src={SelectSizeImg} width="40px" alt="فرش" />
+                      </div>
+                      مشاهده فرش‌ها
+                    </Link>
+
+                    <Link to="/wishlist" className={`${styles.back_to_products} col-9 col-xl-8 col-xxl-7 d-flex align-items-center justify-content-start mx-auto mx-md-0`} >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="col-2 col-sm-4 col-md-3 col-lg-4 lucide lucide-heart preview-icon"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg>
+                      <span>لیست علاقه‌مندی‌ها</span>
+                    </Link>
                   </div>
-                  مشاهده فرش‌ها
-                </Link>
-
-                <Link to="/wishlist" className={`${styles.back_to_products} col-9 col-xl-8 col-xxl-7 d-flex align-items-center justify-content-start mx-auto mx-md-0`} >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="col-2 col-sm-4 col-md-3 col-lg-4 lucide lucide-heart preview-icon"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg>
-                  <span>لیست علاقه‌مندی‌ها</span>
-                </Link>
-              </div>}
+            }
           </div>
         </div>
 

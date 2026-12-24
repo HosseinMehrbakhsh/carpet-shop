@@ -141,6 +141,10 @@
     font-size: 24px;
 }
 
+.loading{
+  height: 50vh;
+}
+
 
 @media (max-width: 575.98px) {
 

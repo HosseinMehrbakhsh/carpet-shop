@@ -1,15 +1,20 @@
 import { Link, useSearchParams } from "react-router-dom";
 import styles from "./SingleProduct.module.css";
-import productsData from "../data/products_data";
 import { useCart } from "../contexts/CartContext";
+import type { Product } from "../types/product"
 
-export default function SingleProduct() {
+type propsType = {
+  products: Product[];
+  isLoading: boolean;
+}
+
+export default function SingleProduct({ products, isLoading }: propsType) {
   const [searchParams] = useSearchParams();
-  const id=Number(searchParams.get("id"))
-  const colorId=Number(searchParams.get("color"))
+  const id = Number(searchParams.get("id"))
+  const colorId = Number(searchParams.get("color"))
 
-  const product = productsData.find(product => (id === product.id));
-  const color = product?.colors.find(color => colorId === color.colorId);
+  const product = products.find(product => (id === product.id));
+  const color = product?.product_colors.find(color => colorId === color.id);
 
   if (!product || !color) {
     return (
@@ -28,7 +33,7 @@ export default function SingleProduct() {
     );
   }
 
-  const colorsOptionsArr = product.colors.map(colorItem => <Link key={colorItem.colorId} to={`/singleProduct?id=${id}&color=${colorItem.colorId}`} className={`${styles.color_option} ${colorItem.colorId === colorId ? styles.color_option_active : ""}`} style={{ backgroundColor: colorItem.colorEn }}></Link>)
+  const colorsOptionsArr = product.product_colors.map(colorItem => <Link key={colorItem.id} to={`/singleProduct?id=${id}&color=${colorItem.id}`} className={`${styles.color_option} ${colorItem.id === colorId ? styles.color_option_active : ""}`} style={{ backgroundColor: colorItem.color_en }}></Link>)
 
 
   const { cart, addToCart, removeFromCart } = useCart();
@@ -87,7 +92,7 @@ export default function SingleProduct() {
 
                 <div className="pt-4 pb-1">
                   موجودی:
-                  <span className={`${styles.stock}`} >{product.stock}</span>
+                  <span className={`${styles.stock}`} >{color.stock}</span>
                   عدد
                 </div>
 

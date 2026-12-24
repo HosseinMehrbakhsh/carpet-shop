@@ -1,10 +1,15 @@
 import styles from "./Products.module.css";
 import { Link } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
-import productsData from "../data/products_data";
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import type { Product } from "../types/product"
 
-export default function Products() {
+type propsType = {
+  products: Product[];
+  isLoading: boolean;
+}
+
+export default function Products({ products, isLoading }: propsType) {
 
   const [size, setSize] = useState<string[]>([]);
   const [color, setColor] = useState<string[]>([]);
@@ -12,9 +17,9 @@ export default function Products() {
   const [maxPrice, setMaxPrice] = useState(Infinity);
 
 
-  const filteredProducts = productsData.filter(product => (size.length > 0 ? size.includes(product.size) : true) && (product.price >= minPrice && product.price <= maxPrice));
+  const filteredProducts = products.filter(product => (size.length > 0 ? size.includes(product.size) : true) && (product.price >= minPrice && product.price <= maxPrice));
 
-  const productElementsArr = filteredProducts.map(product => (product.colors.map(colorItem => (color.length === 0 || color.includes(colorItem.colorEn)) && (<ProductCard key={`${product.id}-${colorItem.colorId}`} id={product.id} title={product.title} size={product.size} color={colorItem} price={product.price} />))));
+  const productElementsArr = filteredProducts.map(product => (product.product_colors.map(colorItem => (color.length === 0 || color.includes(colorItem.color_en)) && (<ProductCard key={`${product.id}-${colorItem.id}`} id={product.id} title={product.title} size={product.size} product_color={colorItem} price={product.price} />))));
 
 
   function handleSizeFilter(event: ChangeEvent<HTMLInputElement>) {
@@ -260,7 +265,12 @@ export default function Products() {
                 <div className={`row ${styles.products_container_row} g-2 g-sm-4`} >
 
                   {/* -- products loaded here -- */}
-                  {productElementsArr.flat().filter(Boolean).length > 0 ? productElementsArr : <div className="fs-5 text-center fw-light">محصولی یافت نشد.</div>}
+                  {
+                    isLoading ?
+                      <p className={`${styles.loading} pt-5 mt-5 text-center`}>درحال دریافت محصولات...</p>
+                      :
+                      productElementsArr.flat().filter(Boolean).length > 0 ? productElementsArr : <div className="fs-5 text-center fw-light">محصولی یافت نشد.</div>
+                  }
 
                 </div>
               </div>
