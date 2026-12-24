@@ -16,6 +16,8 @@ const carpets = [
         price: 1400000000,
         stock:1,
         special:true,
+        description:"یکی از زیبا و خاص ترین فرش های موجود در گالری .",
+        specification:"ابعاد 130 در 200 - وزن 20 کیلوگرم - ابریشم",
 
     },
     {

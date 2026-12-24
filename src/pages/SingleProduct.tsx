@@ -28,7 +28,7 @@ export default function SingleProduct() {
     );
   }
 
-  const colorsOptionsArr = product.colors.map(colorItem => <Link to={`/singleProduct?id=${id}&color=${colorItem.colorId}`} className={`${styles.color_option} ${colorItem.colorId === colorId ? styles.color_option_active : ""}`} style={{ backgroundColor: colorItem.colorEn }}></Link>)
+  const colorsOptionsArr = product.colors.map(colorItem => <Link key={colorItem.colorId} to={`/singleProduct?id=${id}&color=${colorItem.colorId}`} className={`${styles.color_option} ${colorItem.colorId === colorId ? styles.color_option_active : ""}`} style={{ backgroundColor: colorItem.colorEn }}></Link>)
 
 
   const { cart, addToCart, removeFromCart } = useCart();

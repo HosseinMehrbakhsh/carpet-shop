@@ -18,16 +18,19 @@ export default function Cart() {
 
   const supposedToPay = totalPrice + shippingPrice;
 
-  const totalQuantity=cart.reduce((total,item) => {
+  const totalQuantity = cart.reduce((total, item) => {
     return total + item.quantity
-  },0);
+  }, 0);
 
 
   const cartItemsArr = cart.map(item => {
     const cartProduct = productsData.find(product => product.id === item.productId);
-    const color = cartProduct?.colors.find(color => color.colorId === item.colorId);
+    if (!cartProduct) return [];
 
-    return <CartItem key={`${cartProduct?.id},${color?.colorId}`} id={cartProduct?.id} colorId={color?.colorId} title={cartProduct?.title} price={cartProduct?.price} color={color} quantity={item.quantity} addToCart={addToCart} removeFromCart={removeFromCart} />
+    const color = cartProduct.colors.find(color => color.colorId === item.colorId);
+    if (!color) return [];
+
+    return <CartItem key={`${cartProduct.id},${color.colorId}`} id={cartProduct.id} colorId={color.colorId} title={cartProduct.title} price={cartProduct.price} color={color} quantity={item.quantity} addToCart={addToCart} removeFromCart={removeFromCart} />
   });
 
 

@@ -2,15 +2,32 @@ import styles from "./CartItem.module.css"
 import { Link } from "react-router-dom"
 import { useCart } from "../contexts/CartContext"
 
-export default function CartItem(props) {
-  const{addToCart,removeFromCart} = useCart();
 
-  function handleAddToCart(){
-    addToCart(props.id,props.colorId)
+type CartItemProps = {
+  id: number;
+  colorId: number;
+  title: string;
+  price: number;
+  color: {
+    colorId: number,
+    color: string,
+    colorEn: string,
+    images: string[]
+  };
+  quantity: number;
+  addToCart: (productId: number, colorId: number) => void;
+  removeFromCart: (productId: number, colorId: number) => void;
+};
+
+export default function CartItem(props: CartItemProps) {
+  const { addToCart, removeFromCart } = useCart();
+
+  function handleAddToCart() {
+    addToCart(props.id, props.colorId)
   }
 
-  function handleRemoveFromCart(){
-    removeFromCart(props.id,props.colorId)
+  function handleRemoveFromCart() {
+    removeFromCart(props.id, props.colorId)
   }
 
   return (

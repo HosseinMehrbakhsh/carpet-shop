@@ -1,7 +1,20 @@
 import styles from "./ProductCard.module.css"
 import { Link } from "react-router-dom"
 
-export default function productCard(props) {
+type productCardType = {
+  id: number;
+  title: string;
+  size: string;
+  color: {
+    colorId: number;
+    color: string;
+    colorEn: string;
+    images: string[];
+  };
+  price: number;
+}
+
+export default function productCard(props:productCardType) {
 
   return (
     <div className="col-6 col-xl-3 position-relative">
