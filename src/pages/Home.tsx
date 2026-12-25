@@ -7,17 +7,24 @@ import specialCarpetFeature2 from "../assets/special-carpet-feature2.webp"
 import specialCarpetFeature3 from "../assets/special-carpet-feature3.webp"
 import specialCarpetFeature4 from "../assets/special-carpet-feature4.webp"
 import bgTexture from "../assets/footer_background.webp"
-import productsData from "../data/products_data"
 import ProductCard from "../components/ProductCard"
+import type { Product } from "../types/product"
+import ImageUploader from "../components/ImageUploader"
 
+type propsType = {
+    products: Product[];
+    isLoading: boolean;
+}
 
-
-export default function Home() {
-    const specialProducts = productsData.filter(product => product.special);
+export default function Home({ products, isLoading }: propsType) {
+    const specialProducts = products.filter(product =>product.product_colors.some(color=>color.special));
+    
     const specialProductsList = specialProducts.map(product => {
+        const specialColor=product.product_colors.find(color=>color.special)!;
+        
         return (
             <ProductCard
-                key={product.id} id={product.id} title={product.title} size={product.size} color={product.colors[0]} price={product.price}
+                key={product.id} id={product.id} title={product.title} size={product.size} product_color={specialColor} price={product.price}
             />
         );
     })
@@ -36,7 +43,7 @@ export default function Home() {
                             <p className="fw-semibold my-3 col-8 col-xl-10">مجموعه ای از فرش های دستباف ابریشم قم با طرح‌ها و رنگ‌های متنوع و اصیل</p>
                             <Link to="/products" className={`secondary_btn ${styles.hero_btn} shadow`}>
                                 <span> مشاهده فرش‌ها</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-chevron-left preview-icon"><path d="m15 18-6-6 6-6" /></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-left preview-icon"><path d="m15 18-6-6 6-6" /></svg>
                             </Link>
                         </div>
                     </div>
@@ -172,14 +179,19 @@ export default function Home() {
                         <div className="products_container w-100 mt-2">
                             <div className={`row ${styles.special_products_row} d-flex flex-nowrap overflow-x-auto pb-2 g-4`}>
                                 { /* special products load here   */}
-                                {specialProductsList}
+                                {
+                                    isLoading ?
+                                        <p className={`${styles.loading} pt-5 mt-5 text-center`}>درحال دریافت محصولات...</p>
+                                        :
+                                        specialProductsList
+                                }
 
                             </div>
                         </div>
 
                         <Link to="/products" className="outline_secondary_btn my-2 my-sm-4 shadow-sm px-3">
                             <span className="small"> مشاهده همه فرش‌ها</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-chevron-left preview-icon"><path d="m15 18-6-6 6-6" /></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-left preview-icon"><path d="m15 18-6-6 6-6" /></svg>
                         </Link>
 
                         {/*  saling features */}
@@ -234,12 +246,12 @@ export default function Home() {
                                 </span>
                                 <a href="#contact_us" className={`${styles.cta_btn} secondary_btn shadow-sm`}>
                                     <span className="small">تماس با ما</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-chevron-left preview-icon"><path d="m15 18-6-6 6-6" /></svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-left preview-icon"><path d="m15 18-6-6 6-6" /></svg>
                                 </a>
                             </div>
 
                             <div className={styles.phone_icon}>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-phone preview-icon"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-phone preview-icon"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>
                             </div>
 
                             {/* background texture */}
@@ -253,6 +265,7 @@ export default function Home() {
                     </div>
                 </div>
             </section>
+            <ImageUploader colorId={3} />
         </main>
     )
 }

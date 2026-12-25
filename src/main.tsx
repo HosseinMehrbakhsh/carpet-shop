@@ -9,7 +9,7 @@ import { CartProvider } from './contexts/CartContext.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/react-test">
       <CartProvider>
         <App />
       </CartProvider>
