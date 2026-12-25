@@ -9,6 +9,7 @@ import specialCarpetFeature4 from "../assets/special-carpet-feature4.webp"
 import bgTexture from "../assets/footer_background.webp"
 import ProductCard from "../components/ProductCard"
 import type { Product } from "../types/product"
+import ImageUploader from "../components/ImageUploader"
 
 type propsType = {
     products: Product[];
@@ -264,6 +265,7 @@ export default function Home({ products, isLoading }: propsType) {
                     </div>
                 </div>
             </section>
+            <ImageUploader colorId={3} />
         </main>
     )
 }

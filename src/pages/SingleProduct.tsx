@@ -16,6 +16,12 @@ export default function SingleProduct({ products, isLoading }: propsType) {
   const product = products.find(product => (id === product.id));
   const color = product?.product_colors.find(color => colorId === color.id);
 
+  if (isLoading) {
+    return (
+      <p className={`${styles.loading} pt-5 mt-5 text-center`}>درحال دریافت محصولات...</p>
+    );
+  }
+
   if (!product || !color) {
     return (
       <div className={`${styles.not_found} container`}>

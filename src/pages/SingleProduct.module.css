@@ -198,6 +198,10 @@
   color: white;
 }
 
+.loading {
+  height: 60vh;
+}
+
 
 @media (max-width: 767.98px) {
 
