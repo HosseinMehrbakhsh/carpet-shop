@@ -1,0 +1,130 @@
+
+.login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--primary-background);
+    direction: rtl;
+}
+
+.card {
+    width: 100%;
+    max-width: 430px;
+    padding: 20px 40px;
+    background: var(--hover-background);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(82, 48, 20, 0.07);
+}
+
+.backHomeBtn:hover svg{
+  color: var(--secondary-color);
+  transition-duration: 0.3s;
+}
+
+.heading {
+    margin-bottom: 28px;
+}
+
+.heading h2 {
+    color: var(--primary-text-color);
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #8a7966;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    color: var(--primary-text-color);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.field input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: var(--primary-background);
+    color: var(--primary-text-color);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    direction: ltr;
+}
+
+.field input:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(184, 138, 67, 0.12);
+}
+
+.field input::placeholder {
+    color: #b6a897;
+}
+
+.error {
+    color: #c0392b;
+    background: #fdf0ee;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.card form button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 9px;
+    background: var(--secondary-color);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition-duration: 0.3s;
+}
+
+.card form button:hover {
+    background: var(--primary-text-color);
+}
+
+.card form button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.footer {
+    color: #a99a88;
+    font-size: 12px;
+    text-align: center;
+    margin: 28px 0 0;
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 20px 22px;
+    }
+
+    .logo img {
+      width: 30px;
+      height: 30px;
+    }
+}
