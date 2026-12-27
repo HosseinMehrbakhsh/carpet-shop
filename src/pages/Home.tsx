@@ -9,7 +9,7 @@ import specialCarpetFeature4 from "../assets/special-carpet-feature4.webp"
 import bgTexture from "../assets/footer_background.webp"
 import ProductCard from "../components/ProductCard"
 import type { Product } from "../types/product"
-import ImageUploader from "../components/ImageUploader"
+// import ImageUploader from "../components/ImageUploader"
 
 type propsType = {
     products: Product[];
@@ -17,11 +17,11 @@ type propsType = {
 }
 
 export default function Home({ products, isLoading }: propsType) {
-    const specialProducts = products.filter(product =>product.product_colors.some(color=>color.special));
-    
+    const specialProducts = products.filter(product => product.product_colors.some(color => color.special));
+
     const specialProductsList = specialProducts.map(product => {
-        const specialColor=product.product_colors.find(color=>color.special)!;
-        
+        const specialColor = product.product_colors.find(color => color.special)!;
+
         return (
             <ProductCard
                 key={product.id} id={product.id} title={product.title} size={product.size} product_color={specialColor} price={product.price}
@@ -87,7 +87,7 @@ export default function Home({ products, isLoading }: propsType) {
 
                         <div className={`${styles.select_size_items} d-flex gap-1 gap-sm-2 gap-lg-3 pt-3 pt-lg-1 pb-1 pb-lg-0 justify-content-start justify-content-md-center flex-nowrap`}>
 
-                            <a href="products.html?size=200 x 300" className={`${styles.select_size_item} shadow-sm px-2 px-sm-3 pb-1 pb-sm-2 pb-xl-3 pt-2 pt-sm-3 pt-xl-4 d-flex flex-column align-items-center justify-content-center `}>
+                            <Link to="/products?size=200 x 300" className={`${styles.select_size_item} shadow-sm px-2 px-sm-3 pb-1 pb-sm-2 pb-xl-3 pt-2 pt-sm-3 pt-xl-4 d-flex flex-column align-items-center justify-content-center `}>
                                 <div className="d-flex justify-content-center align-items-center">
                                     <img src={SelectSizeImg} width="50%" alt="فرش" />
                                 </div>
@@ -99,10 +99,10 @@ export default function Home({ products, isLoading }: propsType) {
                                         className={`${styles.select_size_item_size} d-flex align-items-center m-0 p-0 fs-5 fw-semibold`}>300
                                         × 200</span>
                                 </div>
-                            </a>
+                            </Link>
 
 
-                            <a href="products.html?size=130 x 200"
+                            <Link to="/products?size=130 x 200"
                                 className={`px-2 px-sm-3 pb-1 pb-sm-2 pb-xl-3 pt-2 pt-sm-3 pt-xl-4 ${styles.select_size_item} shadow-sm d-flex flex-column align-items-center justify-content-center`}>
                                 <div className="d-flex justify-content-center align-items-center">
                                     <img src={SelectSizeImg} width="50%" alt="فرش" />
@@ -114,9 +114,9 @@ export default function Home({ products, isLoading }: propsType) {
                                         className={`${styles.select_size_item_size} d-flex align-items-center m-0 p-0 fs-5 fw-semibold`}>200
                                         × 130</span>
                                 </div>
-                            </a>
+                            </Link>
 
-                            <a href="products.html?size=100 x 150"
+                            <Link to="/products?size=100 x 150"
                                 className={`px-2 px-sm-3 pb-1 pb-sm-2 pb-xl-3 pt-2 pt-sm-3 pt-xl-4 ${styles.select_size_item} shadow-sm d-flex flex-column align-items-center justify-content-center`}>
                                 <div className="d-flex justify-content-center align-items-center">
                                     <img src={SelectSizeImg} width="50%" alt="فرش" />
@@ -129,9 +129,9 @@ export default function Home({ products, isLoading }: propsType) {
                                         className={`${styles.select_size_item_size} d-flex align-items-center m-0 p-0 fs-5 fw-semibold`}>150
                                         × 100</span>
                                 </div>
-                            </a>
+                            </Link>
 
-                            <a href="products.html?size=80 x 120"
+                            <Link to="/products?size=80 x 120"
                                 className={`px-2 px-sm-3 pb-1 pb-sm-2 pb-xl-3 pt-2 pt-sm-3 pt-xl-4 ${styles.select_size_item} shadow-sm d-flex flex-column align-items-center justify-content-center`}>
                                 <div className="d-flex justify-content-center align-items-center">
                                     <img src={SelectSizeImg} width="50%" alt="فرش" />
@@ -144,9 +144,9 @@ export default function Home({ products, isLoading }: propsType) {
                                         className={`${styles.select_size_item_size} d-flex align-items-center m-0 p-0 fs-5 fw-semibold`}>120
                                         × 80</span>
                                 </div>
-                            </a>
+                            </Link>
 
-                            <a href="products.html?size=60 x 90"
+                            <Link to="/products?size=60 x 90"
                                 className={`px-2 px-sm-3 pb-1 pb-sm-2 pb-xl-3 pt-2 pt-sm-3 pt-xl-4 ${styles.select_size_item} shadow-sm d-flex flex-column align-items-center justify-content-center`}>
                                 <div className="d-flex justify-content-center align-items-center">
                                     <img src={SelectSizeImg} width="50%" alt="فرش" />
@@ -158,7 +158,7 @@ export default function Home({ products, isLoading }: propsType) {
                                         className={`${styles.select_size_item_size} d-flex align-items-center m-0 p-0 fs-5 fw-semibold`}>90
                                         × 60</span>
                                 </div>
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -265,7 +265,7 @@ export default function Home({ products, isLoading }: propsType) {
                     </div>
                 </div>
             </section>
-            <ImageUploader colorId={3} />
+            {/* <ImageUploader colorId={9} /> */}
         </main>
     )
 }

@@ -138,26 +138,25 @@ export default function SingleProduct({ products, isLoading }: propsType) {
           <div className={`${styles.tab_container} col-12 col-md-11 col-lg-9 mx-auto mt-3 mb-5`} >
             <ul className={`nav nav-tabs ${styles.detail_tab} justify-content-start`} id="myTab" role="tablist">
               <li className="nav-item col-6 col-sm-3" role="presentation">
-                <button className={`nav-link active ${styles.nav_btn} w-100 py-3 px-4 fs-5 ${styles.text_color_brown}`}
+                <button className={`nav-link active ${styles.nav_btn} w-100 py-3 px-4 fs-5`}
                   id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button"
                   role="tab" aria-controls="profile-tab-pane" aria-selected="false">توضیحات</button>
               </li>
               <li className="nav-item col-6 col-sm-3" role="presentation">
-                <button className={`nav-link ${styles.nav_btn} w-100 py-3 px-4 fs-5 ${styles.text_color_brown}`} id="contact-tab"
+                <button className={`nav-link ${styles.nav_btn} w-100 py-3 px-4 fs-5`} id="contact-tab"
                   data-bs-toggle="tab" data-bs-target="#contact-tab-pane" type="button" role="tab"
                   aria-controls="contact-tab-pane" aria-selected="false">مشخصات</button>
               </li>
             </ul>
             <div className="tab-content" id="myTabContent">
               <div className={`tab-pane fade show active p-4 lh-lg ${styles.tab_detail}`} id="profile-tab-pane"
-                role="tabpanel" aria-labelledby="profile-tab" tabIndex={0}>Lorem ipsum dolor, sit amet
-                consectetur adipisicing elit. Voluptatibus sint reiciendis sapiente, accusamus facilis
-                rerum, blanditiis voluptatem est nulla dignissimos obcaecati vel? Dolores animi, dolorum
-                eaque tempora esse unde hic.</div>
+                role="tabpanel" aria-labelledby="profile-tab" tabIndex={0}>
+                  {product.description}
+                </div>
               <div className={`tab-pane fade p-4 lh-lg ${styles.tab_detail}`} id="contact-tab-pane" role="tabpanel"
-                aria-labelledby="contact-tab" tabIndex={0}>Lorem ipsum dolor sit amet consectetur
-                adipisicing elit. Est sit eos voluptatibus soluta quae iusto non ea impedit facilis dicta
-                ducimus at, deleniti aliquid quam. Nemo atque possimus rerum odio.</div>
+                aria-labelledby="contact-tab" tabIndex={0}>
+                  {product.specification}
+                </div>
             </div>
           </div>
         </div>

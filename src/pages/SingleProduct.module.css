@@ -149,6 +149,14 @@
   background-color: white;
 }
 
+.nav_btn{
+  color: var(--primary-text-color);
+}
+
+.nav_btn:hover{
+  color: var(--secondary-color);
+}
+
 .not_found {
   min-height: 65vh;
   display: flex;
