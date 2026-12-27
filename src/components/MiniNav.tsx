@@ -21,7 +21,7 @@ export default function Header() {
   }, [])
 
   return (
-    <nav className={`${showMiniNav ? styles.show_mini_nav:""} ${styles.mini_nav} px-1 px-sm-3 px-md-4 py-2 py-lg-3`}>
+    <nav className={`${showMiniNav ? styles.show_mini_nav:""} ${styles.mini_nav} px-1 px-sm-3 px-md-4 py-2`}>
       <div className="container-fluid">
         <div className="row d-flex align-items-center justify-content-between">
 

@@ -45,7 +45,7 @@ body {
 }
 
 .secondary_btn:hover{
-    background-color: #987036;
+    background-color: var(--primary-text-color);
     color: var(--primary-background);
 }
 

@@ -1,4 +1,4 @@
-.mini_nav{
+.mini_nav {
     position: fixed;
     top: 0;
     right: 0;
@@ -10,20 +10,18 @@
     color: var(--secondary-color);
 }
 
-.show_mini_nav{
+.show_mini_nav {
     transform: translateY(0);
 }
 
 
-svg {
+.mini_nav svg {
     color: var(--secondary-color);
 }
 
-.side_btn {
-    cursor: pointer;
-    transition-duration: 0.3s;
+.mini_nav .brand_name_title {
+    font-size: 30px !important;
 }
-
 
 .links {
     color: var(--secondary-color);
@@ -38,14 +36,14 @@ svg {
     color: var(--secondary-color);
 }
 
-.search_box{
+.search_box {
     width: 100%;
 }
 
-.search_input {
-  background-color: var(--secondary-background);
+.mini_nav .search_input {
+    background-color: var(--secondary-background);
     border: 1px solid hsl(0, 0%, 80%);
-    height: 50px;
+    height: 40px;
     width: 80%;
     border-radius: 20px;
     padding: 10px;
@@ -78,6 +76,10 @@ svg {
 .search_btn:hover svg {
     color: var(--primary-text-color);
     transition-duration: 0.3s;
+}
+
+.mini_nav .links {
+    font-size: 18px !important;
 }
 
 .extra_navlinks {
@@ -176,11 +178,6 @@ svg {
         width: 40px;
     }
 
-    .search_input{
-        height: 40px;
-        width: 100%;
-    }
-
     .extra_navlinks svg {
         width: 18px;
         height: 18px;
@@ -190,5 +187,25 @@ svg {
         width: 20px;
         height: 20px;
     }
+
+
+    .mini_nav .search_input {
+        height: 35px;
+        width: 100%;
+        border-radius: 15px;
+        padding: 10px;
+    }
+
+    .mini_nav .search_btn {
+        border-radius: 15px;
+        transition-duration: 0.3s;
+        padding: 4px 10px;
+    }
+
+    .mini_nav .search_btn svg{
+        width: 18px;
+        height: 18px;
+    }
+
 
 }
