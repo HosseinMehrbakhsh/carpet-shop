@@ -1,15 +1,15 @@
-import type { ReactNode } from "react"
-import Header from "../components/Header"
-import Footer from "../components/Footer"
-import ContactUs from "../components/ContactUs"
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import ContactUs from "../components/ContactUs";
+import { Outlet } from "react-router-dom";
 
-export default function MainLayout({ children }: { children: ReactNode }) {
+export default function MainLayout() {
 
     return (
         <>
             <Header />
 
-            {children}
+            <Outlet />
 
             <ContactUs />
             <Footer />
