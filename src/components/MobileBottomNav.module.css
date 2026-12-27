@@ -1,0 +1,18 @@
+.mobileBottomNav{
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  background-color: var(--dark-background);
+}
+
+.nav_link{
+  text-decoration: none;
+  color: var(--secondary-color);
+  padding: 10px;
+  font-size: 12px;
+}
+
+.nav_link svg{
+  color: var(--secondary-color);
+}

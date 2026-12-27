@@ -29,10 +29,14 @@ svg {
     color: var(--secondary-color);
 }
 
+.search_box{
+    width: 100%;
+}
+
 .search_input {
     border: 1px solid hsl(0, 0%, 80%);
     height: 50px;
-    width: 300px;
+    width: 80%;
     border-radius: 20px;
     padding: 10px;
 }
@@ -159,7 +163,12 @@ svg {
     }
 
     .logo img {
-        width: 45px;
+        width: 40px;
+    }
+
+    .search_input{
+        height: 40px;
+        width: 100%;
     }
 
     .extra_navlinks svg {
