@@ -165,8 +165,8 @@
 @media (max-width: 575.98px) {
 
     /* main nav  */
-    .brand_name_title {
-        font-size: 24px;
+    .mini_nav .brand_name_title {
+        font-size: 24px !important;
         margin-bottom: 3px;
     }
 
@@ -202,7 +202,7 @@
         padding: 4px 10px;
     }
 
-    .mini_nav .search_btn svg{
+    .mini_nav .search_btn svg {
         width: 18px;
         height: 18px;
     }

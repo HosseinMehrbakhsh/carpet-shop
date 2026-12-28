@@ -1,75 +1,66 @@
-# React + TypeScript + Vite
+# Mehrbakhsh Carpet | E-commerce Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A custom e-commerce website for Mehrbakhsh Carpet, built to showcase and sell handmade carpets. The project is being developed with **React, TypeScript, and Supabase**, with the goal of creating a complete online store with a responsive user interface and product management capabilities.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React** – Building the user interface
+- **TypeScript** – Type safety and improved code reliability
+- **React Router** – Client-side routing
+- **Bootstrap** – UI styling and responsive layouts
+- **Supabase** – Database and image storage
+- **Context API** – Shopping cart state management
 
-## React Compiler
+## Implemented Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Home page and product listing page
+- Fetching product data from Supabase Database
+- Individual product detail pages
+- Fetching and displaying product images from Supabase Storage
+- Product filtering by size, color, and price range
+- Shopping cart implementation using React Context API
+- Adding products to the shopping cart
+- Updating product quantities and removing items
+- Persisting cart data using Local Storage
+- Reusable components and separated service layers
 
-## Expanding the ESLint configuration
+## Planned Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Admin Dashboard
+- Admin authentication and access control
+- Full product CRUD functionality (Create, Read, Update, Delete)
+- Product and color variant management
+- Product image upload and management through the admin panel
+- Further improvements to responsive design and mobile user experience
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Clone the repository:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/HosseinMehrbakhsh/carpet-shop.git
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Navigate to the project directory:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd carpet-shop
 ```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## Project Status
+
+<escape>🚧</escape> This project is currently under active development.
+
+The main storefront features, including product listings, product details, filtering, and shopping cart functionality, have been implemented. The next development phase focuses on building the admin dashboard and product management system.
