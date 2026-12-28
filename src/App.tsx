@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { getProducts } from "./services/productService";
 import type { Product } from "./types/product";
 import Login from './pages/Login';
+import ScrollToTop from "./components/ScrollToTop";
 
 
 function App() {
@@ -32,6 +33,8 @@ function App() {
 
 
   return (
+    <>
+    <ScrollToTop />
     <Routes>
       {/* shoping routes */}
       <Route element={<MainLayout />}>
@@ -59,6 +62,7 @@ function App() {
       {/* admin routes */}
       <Route path="/admin/login" element={<Login />} />
     </Routes>
+    </>
   );
 
 }

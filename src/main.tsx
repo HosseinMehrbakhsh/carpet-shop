@@ -10,7 +10,7 @@ import { AuthProvider } from './contexts/AuthContext.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter basename="/react-test">
+    <BrowserRouter>
       <AuthProvider>
         <CartProvider>
           <App />

@@ -50,7 +50,7 @@ export default function Cart({ products, isLoading }: propsType) {
             <div className="d-flex align-items-center gap-2">
               <span>سبد خرید</span>
             </div>
-            <Link to="/wishlist" className={`${styles.wishlist_icon} text-decoration-none`}>
+            <Link to="" className={`${styles.wishlist_icon} text-decoration-none`}>
               <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-heart preview-icon"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg>
             </Link>
           </div>
@@ -72,7 +72,7 @@ export default function Cart({ products, isLoading }: propsType) {
                     <h4>محصولی در سبدخرید پیدا نشد!</h4>
 
                     <Link to="/products" className={`${styles.wishlist_btn} col-9 col-xl-8 col-xxl-7 d-flex align-items-center justify-content-start mx-auto mx-md-0 mb-2`}>
-                      <div className="col-2 col-sm-4 col-md-3 col-lg-4">
+                      <div className="col-3 col-sm-4 col-md-3 col-lg-4">
                         <img src={SelectSizeImg} width="40px" alt="فرش" />
                       </div>
                       مشاهده فرش‌ها
@@ -80,14 +80,14 @@ export default function Cart({ products, isLoading }: propsType) {
 
                     <Link to="/wishlist" className={`${styles.back_to_products} col-9 col-xl-8 col-xxl-7 d-flex align-items-center justify-content-start mx-auto mx-md-0`} >
                       <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="col-2 col-sm-4 col-md-3 col-lg-4 lucide lucide-heart preview-icon"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg>
-                      <span>لیست علاقه‌مندی‌ها</span>
+                      <span className="ps-2 ps-md-0">لیست علاقه‌مندی‌ها</span>
                     </Link>
                   </div>
             }
           </div>
         </div>
 
-        <div className={`col-3 ${styles.cart_details_section} align-self-start d-none d-lg-flex flex-column px-3 px-xxl-4`}>
+        {totalQuantity!==0 && <div className={`col-3 ${styles.cart_details_section} align-self-start d-none d-lg-flex flex-column px-3 px-xxl-4`}>
           <div className={`${styles.cart_details_top} pt-3 pb-3 `}>
             <span>جزئیات پرداخت</span>
           </div>
@@ -132,10 +132,10 @@ export default function Cart({ products, isLoading }: propsType) {
 
             <Link to="" className={styles.order_btn}>ثبت سفارش</Link>
           </div>
-        </div>
+        </div>}
       </div>
 
-      <section className={`${styles.order_responsive} py-1 d-block d-lg-none`}>
+      { totalQuantity!==0 && <section className={`${styles.order_responsive} py-1 d-block d-lg-none`}>
         <div className="container">
           <div className={`row ${styles.cart_details_body} d-flex align-items-center`}>
 
@@ -160,7 +160,7 @@ export default function Cart({ products, isLoading }: propsType) {
 
           </div>
         </div>
-      </section>
+      </section>}
     </main>
   )
 }

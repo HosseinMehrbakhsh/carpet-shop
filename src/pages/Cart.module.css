@@ -135,7 +135,7 @@
 
 .order_responsive{
   position: fixed;
-  bottom: 0;
+  bottom: 62px;
   left: 0;
   width: 100%;
   background-color: var(--secondary-background);

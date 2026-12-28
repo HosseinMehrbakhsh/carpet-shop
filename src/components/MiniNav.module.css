@@ -1,0 +1,211 @@
+.mini_nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    transform: translateY(-100%);
+    z-index: 1000;
+    transition-duration: 0.3s;
+    background-color: var(--dark-background);
+    width: 100%;
+    color: var(--secondary-color);
+}
+
+.show_mini_nav {
+    transform: translateY(0);
+}
+
+
+.mini_nav svg {
+    color: var(--secondary-color);
+}
+
+.mini_nav .brand_name_title {
+    font-size: 30px !important;
+}
+
+.links {
+    color: var(--secondary-color);
+}
+
+.links:hover,
+.links:focus {
+    color: var(--primary-background);
+}
+
+.active {
+    color: var(--secondary-color);
+}
+
+.search_box {
+    width: 100%;
+}
+
+.mini_nav .search_input {
+    background-color: var(--secondary-background);
+    border: 1px solid hsl(0, 0%, 80%);
+    height: 40px;
+    width: 80%;
+    border-radius: 20px;
+    padding: 10px;
+}
+
+.search_input:focus {
+    outline: 2px solid var(--secondary-color);
+}
+
+.search_btn {
+    background-color: var(--secondary-background);
+    border-color: hsl(0, 0%, 80%);
+    border-right: transparent;
+    border-radius: 20px;
+    transition-duration: 0.3s;
+}
+
+.search_btn:focus {
+    background-color: var(--hover-background);
+    outline: 1px solid var(--secondary-color);
+    border: 1px solid hsl(0, 0%, 80%);
+    border-right: 0;
+}
+
+.search_btn:hover {
+    border-color: hsl(0, 0%, 80%);
+    background-color: var(--hover-background) !important;
+}
+
+.search_btn:hover svg {
+    color: var(--primary-text-color);
+    transition-duration: 0.3s;
+}
+
+.mini_nav .links {
+    font-size: 18px !important;
+}
+
+.extra_navlinks {
+    text-decoration: none;
+    transition-duration: 0.3s;
+}
+
+.extra_navlinks:hover svg {
+    color: var(--primary-background);
+    transition-duration: 0.3s;
+}
+
+.search_drop {
+    z-index: 50;
+    position: absolute;
+    top: 150%;
+    left: 0;
+}
+
+.search_input_drop {
+    border: 1px solid hsl(0, 0%, 80%);
+    height: 30px;
+    width: 150px;
+    border-radius: 20px;
+    padding: 10px;
+}
+
+.search_input_drop:focus {
+    outline: 1px solid var(--secondary-color);
+}
+
+.search_btn_drop {
+    background-color: white;
+    border-color: hsl(0, 0%, 80%);
+    border-right: transparent;
+    border-radius: 20px;
+    transition-duration: 0.3s;
+}
+
+.search_btn_drop:focus {
+    background-color: var(--hover-background);
+    outline: 1px solid var(--secondary-color);
+    border: 1px solid hsl(0, 0%, 80%);
+    border-right: 0;
+}
+
+.search_btn_drop:hover {
+    border-color: hsl(0, 0%, 80%);
+    background-color: var(--hover-background) !important;
+}
+
+
+@media (max-width: 991.98px) {
+
+    /* main nav  */
+    .brand_name_title {
+        font-size: 32px;
+    }
+
+    .brand_name_desc {
+        font-size: 13px;
+    }
+
+    .logo img {
+        width: 50px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .brand_name_title {
+        font-size: 28px;
+    }
+
+    .brand_name_desc {
+        font-size: 12px;
+    }
+
+    .logo img {
+        width: 47px;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    /* main nav  */
+    .mini_nav .brand_name_title {
+        font-size: 24px !important;
+        margin-bottom: 3px;
+    }
+
+    .brand_name_desc {
+        font-size: 12px;
+    }
+
+    .logo img {
+        width: 40px;
+    }
+
+    .extra_navlinks svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .side_btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+
+    .mini_nav .search_input {
+        height: 35px;
+        width: 100%;
+        border-radius: 15px;
+        padding: 10px;
+    }
+
+    .mini_nav .search_btn {
+        border-radius: 15px;
+        transition-duration: 0.3s;
+        padding: 4px 10px;
+    }
+
+    .mini_nav .search_btn svg {
+        width: 18px;
+        height: 18px;
+    }
+
+
+}
